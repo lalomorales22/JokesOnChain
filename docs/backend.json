@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "JokeBlock": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "JokeBlock",
+      "type": "object",
+      "description": "Represents a block in the Jokechain blockchain.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the JokeBlock entity."
+        },
+        "index": {
+          "type": "number",
+          "description": "The block's position in the chain."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "The timestamp when the block was created (ISO format).",
+          "format": "date-time"
+        },
+        "jokeData": {
+          "type": "object",
+          "description": "The joke and its metadata contained in this block.",
+          "properties": {
+            "joke": {
+              "type": "string",
+              "description": "The text of the joke (or a placeholder for audio jokes)."
+            },
+            "authorId": {
+              "type": "string",
+              "description": "The author of this joke."
+            },
+            "category": {
+              "type": "string",
+              "description": "The AI-generated category of the joke."
+            },
+            "audioUrl": {
+              "type": "string",
+              "description": "A data URI of the recorded joke audio."
+            },
+            "laughterVolume": {
+                "type": "number",
+                "description": "Peak laughter volume in decibels (placeholder)."
+            },
+            "laughterDuration": {
+                "type": "number",
+                "description": "Duration of audience laughter in seconds (placeholder)."
+            },
+            "laughterScore": {
+                "type": "number",
+                "description": "An overall score (0-10) of the joke's reception (placeholder)."
+            }
+          },
+          "required": ["joke", "authorId", "category"]
+        },
+        "previousHash": {
+          "type": "string",
+          "description": "The hash of the previous block in the chain."
+        },
+        "hash": {
+          "type": "string",
+          "description": "The hash of the current block."
+        },
+        "nonce": {
+          "type": "number",
+          "description": "The nonce value used to mine the block."
+        }
+      },
+      "required": [
+        "id",
+        "index",
+        "timestamp",
+        "jokeData",
+        "previousHash",
+        "hash",
+        "nonce"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "joke-blocks/{jokeBlockId}",
+        "definition": {
+          "entityName": "JokeBlock",
+          "schema": {
+            "$ref": "#/backend/entities/JokeBlock"
+          },
+          "description": "Stores individual JokeBlock documents. Each document represents a block in the Jokechain.  Since all data is intended to be public, no denormalized authorization data is necessary.",
+          "params": [
+            {
+              "name": "jokeBlockId",
+              "description": "The unique identifier for the JokeBlock."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to store joke blocks in a blockchain.  All joke blocks are stored within a single `joke-blocks` collection. Each document represents a block in the chain. The structure supports the required features of the application (anonymous authentication, joke submission, blockchain mining, real-time sync, genesis block creation, and chain validation), while prioritizing authorization independence and clarity. Since all joke data is public, authorization is focused on ensuring data integrity. No user-specific data is stored, simplifying the authorization model.\n\n**Authorization Independence:** Authorization Independence is naturally supported. The application is designed for public data; no user-specific authorization contexts are needed, simplifying the security model.\n\n**QAPs Support:** The structure inherently supports QAPs, since `list` operations are intended to be public and unfiltered. No data segregation is necessary."
+  }
+}
+
+    
