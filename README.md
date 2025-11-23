@@ -19,9 +19,14 @@ Jokechain is a fun, educational application that showcases the fundamental princ
 -   **Joke Submission**: Authenticated users can submit new jokes to be added to the blockchain.
 -   **Client-Side Mining**: New blocks are mined in the browser using a Proof-of-Work algorithm (SHA-256) with a dynamic difficulty.
 -   **Real-time Blockchain Sync**: The app uses Firestore's real-time listeners to keep the local blockchain state synchronized across all clients.
+-   **WebSocket Server**: Real-time WebSocket connection for instant updates when new blocks are mined on the chain.
+-   **Blockchain Explorer**: A Solscan-inspired explorer interface to browse, search, and inspect all jokes on the blockchain.
+-   **AI Joke Categorization**: Automatic joke categorization using Google AI to classify jokes by type (Pun, Dark Humor, Dad Joke, etc.).
+-   **Audio Recording**: Record jokes with audio and store them on the blockchain with the text.
 -   **Genesis Block**: The first block in the chain (the "Genesis Block") is automatically created if the blockchain is empty.
 -   **Chain Validation**: A built-in function allows any user to validate the entire blockchain, ensuring its hashes and links are intact and untampered with.
 -   **Dedicated Activity Page**: A visually appealing page to browse all the blocks currently on the Jokechain.
+-   **Live Statistics Dashboard**: Real-time stats showing total blocks, average block time, categories, and more.
 
 ## Tech Stack
 
@@ -33,6 +38,8 @@ This project is built with a modern, robust tech stack:
 -   **Backend-as-a-Service**: [Firebase](https://firebase.google.com/)
     -   **Authentication**: Anonymous Sign-In
     -   **Database**: Firestore
+-   **Real-time Communication**: WebSocket (ws library)
+-   **AI Integration**: Google Generative AI (Genkit)
 -   **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 -   **UI Components**: [ShadCN UI](https://ui.shadcn.com/)
 -   **Icons**: [Lucide React](https://lucide.dev/)
@@ -104,15 +111,74 @@ You will need to have the following software installed on your machine:
 
 ### Running the Application
 
-Once you've completed the setup, you can run the development server:
+Once you've completed the setup, you have multiple options to run the application:
 
+**Option 1: Run Next.js only (without WebSocket server)**
 ```bash
 npm run dev
 # or
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) (or the port specified in your terminal) in your browser to see the application live!
+**Option 2: Run WebSocket server only**
+```bash
+npm run ws:server
+# or
+yarn ws:server
+```
+
+**Option 3: Run both Next.js and WebSocket server (recommended)**
+```bash
+npm run dev:all
+# or
+yarn dev:all
+```
+
+Open [http://localhost:9002](http://localhost:9002) in your browser to see the application live!
+
+The WebSocket server runs on port 8080 by default (configurable via `WS_PORT` environment variable).
+
+## Pages
+
+### 🏠 Home (`/`)
+Submit new jokes to the blockchain. Features include:
+- Text input for jokes
+- Audio recording capability
+- AI-powered joke categorization
+- Real-time mining with proof-of-work
+- Chain validation
+
+### 🔍 Explorer (`/explorer`)
+A Solscan-inspired blockchain explorer featuring:
+- Real-time statistics dashboard
+- Search functionality across jokes, hashes, and categories
+- Grid view of recent blocks
+- Live WebSocket connection status
+- Detailed block inspector with full metadata
+
+### 📊 Activity (`/activity`)
+View the complete history of the blockchain with all mined blocks.
+
+## WebSocket API
+
+The WebSocket server provides real-time updates for the blockchain:
+
+### Connection
+Connect to `ws://localhost:8080` (or the configured WS_URL)
+
+### Message Types
+
+**Client → Server:**
+- `PING`: Heartbeat check
+- `NEW_BLOCK`: Notify of a newly mined block
+- `REQUEST_STATS`: Request current statistics
+
+**Server → Client:**
+- `CONNECTED`: Initial connection confirmation
+- `PONG`: Response to PING
+- `BLOCK_MINED`: Broadcast when new block is added
+- `HEARTBEAT`: Periodic status update (every 30s)
+- `STATS_UPDATE`: Statistics response
 
 ---
 

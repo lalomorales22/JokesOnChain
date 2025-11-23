@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JokeChain - The Blockchain of Humor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.3);
+            --border: #2a2a2a;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 4rem;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.05em;
+        }
+
+        .tagline {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            color: var(--success);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.1); }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 4rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, #a0a0a0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 40px var(--accent-glow);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent);
+        }
+
+        /* Features Grid */
+        .features {
+            margin-bottom: 4rem;
+        }
+
+        .features h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Live Block */
+        .live-block {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid var(--accent);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .live-block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .live-block-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .live-indicator {
+            width: 10px;
+            height: 10px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .block-content {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .block-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .block-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-secondary);
+            margin-top: 4rem;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--accent);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🃏 JokeChain</div>
+            <div class="tagline">The Immutable Ledger of Humor</div>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span id="ws-status">Connecting...</span>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h1>Explore Jokes<br/>On The Blockchain</h1>
+            <p>Every joke is a block. Every laugh is immutable. Welcome to the future of comedy.</p>
+            <div>
+                <a href="/explorer" class="btn btn-primary">
+                    🔍 Launch Explorer
+                </a>
+                <a href="/" class="btn btn-secondary">
+                    ⛏️ Mine a Joke
+                </a>
+            </div>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">
+                    <span>📦</span>
+                    Total Blocks
+                </div>
+                <div class="stat-value" id="total-blocks">
+                    <span class="loading"></span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">
+                    <span>😂</span>
+                    Total Jokes
+                </div>
+                <div class="stat-value" id="total-jokes">
+                    <span class="loading"></span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">
+                    <span>⏱️</span>
+                    Avg Block Time
+                </div>
+                <div class="stat-value" id="avg-time">
+                    <span class="loading"></span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">
+                    <span>🌐</span>
+                    Network Status
+                </div>
+                <div class="stat-value" id="network-status">LIVE</div>
+            </div>
+        </div>
+
+        <div class="live-block" id="latest-block" style="display: none;">
+            <div class="live-block-header">
+                <div class="live-block-title">
+                    <span class="live-indicator"></span>
+                    Latest Block
+                </div>
+                <div id="block-number">Block #0</div>
+            </div>
+            <div class="block-content" id="block-joke">
+                "Loading latest joke..."
+            </div>
+            <div class="block-meta">
+                <div class="block-meta-item">
+                    <span>🏷️</span>
+                    <span id="block-category">Category</span>
+                </div>
+                <div class="block-meta-item">
+                    <span>#️⃣</span>
+                    <span id="block-hash">Hash: Loading...</span>
+                </div>
+                <div class="block-meta-item">
+                    <span>⏰</span>
+                    <span id="block-time">Just now</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="features">
+            <h2>Why JokeChain?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <div class="feature-title">Immutable Humor</div>
+                    <div class="feature-description">
+                        Every joke is cryptographically hashed and linked to the previous block, ensuring your comedy legacy lives forever.
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <div class="feature-title">AI-Powered Categories</div>
+                    <div class="feature-description">
+                        Our advanced AI automatically categorizes your jokes, from puns to dark humor, ensuring perfect organization.
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">Real-Time Updates</div>
+                    <div class="feature-description">
+                        WebSocket-powered live updates keep you connected to the latest jokes being mined on the chain.
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎤</div>
+                    <div class="feature-title">Audio Recording</div>
+                    <div class="feature-description">
+                        Record your jokes with audio for an immersive experience. Your delivery is as important as the punchline.
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-title">Powerful Explorer</div>
+                    <div class="feature-description">
+                        Inspired by Solscan, browse, search, and inspect every block in the chain with our comprehensive explorer.
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <div class="feature-title">Verified & Secure</div>
+                    <div class="feature-description">
+                        Built with proof-of-work mining and cryptographic hashing to ensure chain integrity and authenticity.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 JokeChain. All jokes are final and immutable.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.875rem;">
+                Powered by Firebase, Next.js, and the power of laughter
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        const WS_URL = 'ws://localhost:8080';
+        let ws = null;
+        let reconnectInterval = 3000;
+
+        function connectWebSocket() {
+            try {
+                ws = new WebSocket(WS_URL);
+
+                ws.onopen = () => {
+                    console.log('Connected to WebSocket');
+                    document.getElementById('ws-status').textContent = 'Live';
+                };
+
+                ws.onmessage = (event) => {
+                    try {
+                        const data = JSON.parse(event.data);
+                        console.log('WebSocket message:', data);
+
+                        if (data.type === 'HEARTBEAT' || data.type === 'STATS_UPDATE') {
+                            // Handle stats updates
+                        } else if (data.type === 'BLOCK_MINED') {
+                            updateLatestBlock(data.block);
+                        }
+                    } catch (error) {
+                        console.error('Error parsing message:', error);
+                    }
+                };
+
+                ws.onerror = (error) => {
+                    console.error('WebSocket error:', error);
+                    document.getElementById('ws-status').textContent = 'Disconnected';
+                };
+
+                ws.onclose = () => {
+                    console.log('WebSocket closed, reconnecting...');
+                    document.getElementById('ws-status').textContent = 'Reconnecting...';
+                    setTimeout(connectWebSocket, reconnectInterval);
+                };
+            } catch (error) {
+                console.error('Error connecting to WebSocket:', error);
+                setTimeout(connectWebSocket, reconnectInterval);
+            }
+        }
+
+        function updateLatestBlock(block) {
+            const latestBlockEl = document.getElementById('latest-block');
+            latestBlockEl.style.display = 'block';
+
+            document.getElementById('block-number').textContent = `Block #${block.index}`;
+            document.getElementById('block-joke').textContent = `"${block.jokeData.joke}"`;
+            document.getElementById('block-category').textContent = block.jokeData.category;
+            document.getElementById('block-hash').textContent = `Hash: ${block.hash.substring(0, 16)}...`;
+
+            const timeAgo = getTimeAgo(new Date(block.timestamp));
+            document.getElementById('block-time').textContent = timeAgo;
+        }
+
+        function getTimeAgo(date) {
+            const seconds = Math.floor((new Date() - date) / 1000);
+            if (seconds < 60) return 'Just now';
+            const minutes = Math.floor(seconds / 60);
+            if (minutes < 60) return `${minutes}m ago`;
+            const hours = Math.floor(minutes / 60);
+            if (hours < 24) return `${hours}h ago`;
+            const days = Math.floor(hours / 24);
+            return `${days}d ago`;
+        }
+
+        // Connect to WebSocket on page load
+        connectWebSocket();
+
+        // Simulate stats for demo purposes
+        setTimeout(() => {
+            document.getElementById('total-blocks').textContent = '...';
+            document.getElementById('total-jokes').textContent = '...';
+            document.getElementById('avg-time').textContent = '...';
+        }, 1000);
+    </script>
+</body>
+</html>

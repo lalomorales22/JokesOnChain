@@ -39,6 +39,9 @@ export default function RootLayout({
                     <Link href="/">Submit Joke</Link>
                   </Button>
                   <Button asChild variant="ghost">
+                    <Link href="/explorer">Explorer</Link>
+                  </Button>
+                  <Button asChild variant="ghost">
                     <Link href="/activity">Activity</Link>
                   </Button>
                 </nav>
